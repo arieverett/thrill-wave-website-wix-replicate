@@ -574,25 +574,22 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 /* Header film behind the whole hero (Ari, Dec 18, 2026): the hero still doesn't clip, so the neon line can run on
    down to 01; the film and its shade stay inside the hero's box on their own. A little darker than other heroes. */
 .hero--home-film { overflow: visible; }
-/* Pre-roll over the header film (Dec 18, 2026 mockup): a square glow cut, centred in the right part of the content
-   column across from the headline. "Screen" blending drops its black so only the glow shows over the film, with a
-   soft dark pool behind it so it reads. Phones: smaller, up in the open space above the headline. */
-.hero__mark { position: absolute; z-index: 1; top: 50%; aspect-ratio: 1; width: clamp(260px, 30vw, 460px); pointer-events: none;
-  right: calc((100vw - min(var(--content), 100vw - 2 * var(--gutter))) / 2 + min(var(--content), 100vw - 2 * var(--gutter)) * .17);
-  transform: translate(50%, -58%); mix-blend-mode: screen; }
-.hero--home-film:has(.hero__mark) > .hero__shade { background:
-  radial-gradient(30% 44% at 72% 44%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)),
-  linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .7) 86%, var(--ink) 100%),
-  linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .1) 80%),
-  rgba(0, 0, 0, .12); }
-.hero__mark .bg-video { animation: none; background: #000; border-radius: 50%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
+/* Pre-roll over the header film (Dec 18, 2026 mockup): a small square glow cut that sits slightly behind the text,
+   toward the bottom right of "the difficult ones" and the line under it, like the original homepage clip. It sits
+   between the headline and the paragraph in the HTML and takes its place from there (no top/left), then nudges right
+   and up with margins. "Screen" blending drops its black so only the glow shows over the film. The text is lifted
+   above it and the shade below it, so the glow lands on the film and under the words. */
+.hero--home-film > .hero__shade { z-index: 0; }
+.hero--home-film .hero__content { z-index: auto; }
+.hero--home-film .hero__content > :not(.hero__mark) { position: relative; z-index: 1; }
+.hero__mark { --mark: clamp(190px, 19vw, 300px); position: absolute; width: var(--mark); aspect-ratio: 1; pointer-events: none; mix-blend-mode: screen;
+  margin: calc(var(--mark) / -2 - .5em) 0 0 calc(clamp(360px, 37vw, 510px) - var(--mark) / 2); opacity: .8; animation: tw-fade 1.2s ease-out .6s backwards; } /* a touch see-through so the words on top stay crisp */
+.hero__mark .bg-video { animation: none; background: #000; -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 100%); mask-image: radial-gradient(closest-side, #000 68%, transparent 100%); }
 .hero__mark .bg-video__frame { width: 100%; height: 100%; }
 @media (max-width: 760px) {
-  .hero__mark { width: 44vw; top: 21%; right: calc(var(--gutter) + 16vw); transform: translate(50%, -50%); }
-  .hero--home-film:has(.hero__mark) > .hero__shade { background:
-    radial-gradient(36% 20% at 72% 21%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)),
-    linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .25) 40%, rgba(0, 0, 0, .55) 75%, var(--ink) 100%); }
+  .hero__mark { --mark: 42vw; margin: calc(var(--mark) / -2 + 1.6em) 0 0 calc(68vw - var(--mark) / 2); }
 }
+
 .hero--home-film > .hero__shade { background:
   linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .7) 86%, var(--ink) 100%),
   linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .1) 80%),
