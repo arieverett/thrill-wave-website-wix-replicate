@@ -426,7 +426,8 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
   transition: transform .3s var(--ease), filter .3s; }
 /* The neon line's colours: the site's red, with a lighter red for its glow */
-:root { --rail: 255, 0, 0; --rail-lite: 255, 110, 95; }
+:root { --rail: 255, 0, 0; --rail-lite: 255, 110, 95; --rail-w: .5px;
+  --rail-glow: 0 0 3px rgba(var(--rail), .9), 0 0 10px rgba(var(--rail), .45), 0 0 26px rgba(var(--rail), .2); }
 .pill__label { position: relative; z-index: 3; }
 /* The liquid: fills the lower half of the capsule (following its round ends), with a bright meniscus line that
    tilts back and forth as it sloshes */
@@ -441,13 +442,13 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 /* The line: solid, neon, terminal-style (white-hot core, layered halo), clipped at the bottom of the hero */
 .pill-slot { position: relative; display: grid; }
 /* From the bottom edge of the button, through the rest of the hero and the top of 01, ending just above its 01 / Who we are line */
-.pill-trail { position: absolute; top: 100%; left: 50%; width: 1px; height: calc(var(--hero-pad-b, 80px) + clamp(96px, 13vw, 168px) - 22px); margin-left: -.5px; pointer-events: none;
+.pill-trail { position: absolute; top: 100%; left: 50%; width: var(--rail-w); height: calc(var(--hero-pad-b, 80px) + clamp(96px, 13vw, 168px) - 22px); margin-left: calc(var(--rail-w) / -2); pointer-events: none;
   background: linear-gradient(to bottom, rgba(255, 255, 255, .95), rgba(var(--rail-lite), .9) 30%, rgba(var(--rail), .85));
-  box-shadow: 0 0 6px rgba(var(--rail), .95), 0 0 18px rgba(var(--rail), .6), 0 0 44px rgba(var(--rail), .3);
+  box-shadow: var(--rail-glow);
   clip-path: inset(0 -80px); } /* the pulse stays on the line (never over the button), the glow still spreads sideways */
-.pill-trail::after, .rail-seg::after { content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 120px; border-radius: 1px; mix-blend-mode: screen;
+.pill-trail::after, .rail-seg::after { content: ""; position: absolute; left: calc(var(--rail-w) / 2 - 1px); top: 0; width: 2px; height: 120px; border-radius: 1px; mix-blend-mode: screen;
   background: linear-gradient(to bottom, rgba(var(--rail), 0), rgba(var(--rail), .9) 20%, rgba(255, 255, 255, .98) 48%, rgba(255, 255, 255, .98) 52%, rgba(var(--rail), .9) 80%, rgba(var(--rail), 0));
-  box-shadow: 0 0 24px rgba(var(--rail), .95), 0 0 60px rgba(var(--rail), .55), 0 0 110px rgba(var(--rail), .25);
+  box-shadow: 0 0 14px rgba(var(--rail), .85), 0 0 36px rgba(var(--rail), .4), 0 0 70px rgba(var(--rail), .18);
   animation: tw-trail 3s cubic-bezier(.45, 0, .35, 1) infinite; }
 /* Pills arrive after the headline types out (site.js adds .pills-wait, then swaps it for .pills-in): each fades in,
    then a hit of light sweeps across it left to right (again every 3s, in step with the neon line's pulse), like a headlight crossing reflective tape. The outline
@@ -533,9 +534,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
    and a last one from the Start a project text down into the Write to us button. Each segment draws itself in as it
    comes on screen, then a pulse of light runs down it every 3 seconds, a beat after the one above it. */
 .rail { position: absolute; z-index: 2; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
-.rail-seg { position: absolute; width: 1px; margin-left: -.5px; transform-origin: top; transform: scaleY(0);
+.rail-seg { position: absolute; width: var(--rail-w); margin-left: calc(var(--rail-w) / -2); transform-origin: top; transform: scaleY(0);
   background: linear-gradient(to bottom, rgba(var(--rail), .85), rgba(var(--rail-lite), .9) 50%, rgba(var(--rail), .85));
-  box-shadow: 0 0 6px rgba(var(--rail), .95), 0 0 18px rgba(var(--rail), .6), 0 0 44px rgba(var(--rail), .3);
+  box-shadow: var(--rail-glow);
   clip-path: inset(0 -80px); transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
 .rail-seg::after { opacity: 0; }
 .rail-seg.is-in { transform: none; }
@@ -545,9 +546,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
   .rail-seg.is-in::after { animation: none; }
 }
 /* Contact page: the red pill under the socials */
-.contact-pill { margin-top: 32px; }
-.contact-pill p { margin: 0; }
-.contact-pill .pill-row { margin-top: 16px; }
+.contact-pill dd p { margin: 0; }
+.contact-pill .pill-row { margin-top: 14px; }
+.contact-list .contact-pill .btn, .contact-list .contact-pill .btn:hover { font-weight: 500; text-decoration: none; } /* not the contact links' bold underline */
 @media (max-width: 760px) {
   .hero--home h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); line-height: .94; max-width: none; }
   .hero .btn-row { display: flex; flex-wrap: wrap; }
