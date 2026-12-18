@@ -578,6 +578,22 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
   linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .7) 86%, var(--ink) 100%),
   linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .1) 80%),
   rgba(0, 0, 0, .12); }
+/* With the pre-roll clip on top: the clip sits above the shade and blends in "screen" mode, so its black background
+   disappears and only the animation's light shows over the film. A soft dark pool behind it keeps it reading. */
+.hero--home-film.has-side-video > .hero__shade { background:
+  radial-gradient(34% 52% at 76% 50%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)),
+  linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .7) 86%, var(--ink) 100%),
+  linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .1) 80%),
+  rgba(0, 0, 0, .12); }
+.hero--home-film > .split-media__clip { z-index: 1; mix-blend-mode: screen; }
+.hero--home-film .split-media__video .bg-video { background: #000; }
+/* Phones: the clip moves up into the open space above the headline, on the right, so it never sits on the text */
+@media (max-width: 760px) {
+  .hero--home-film .split-media__video { width: 46vw; top: 20%; right: calc(26vw - 8px); }
+  .hero--home-film.has-side-video > .hero__shade { background:
+    radial-gradient(40% 24% at 74% 20%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)),
+    linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .25) 40%, rgba(0, 0, 0, .55) 75%, var(--ink) 100%); }
+}
 /* Keep scrolling lands with 01's "01 / Who we are" line near the top of the screen, so the neon line above it
    (in 01's top padding) is scrolled fully out of view. Laptops: just under the header bar. Phones: the menu bar
    sits at the bottom once you scroll, so the kicker can go nearly to the top edge. */
