@@ -405,7 +405,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
    rim, liquid sloshing gently inside, a glossy highlight across the top and a film
    grain over everything. A solid neon line runs down from the blue pill to the bottom of the hero, glowing the
    way the terminal site's outlines do (thin white-hot core, coloured halo), with a brighter pulse travelling down.
-   (The blue "Keep scrolling" button is a plain flat button; only the red pill gets the gel treatment.) */
+   (Keep scrolling is a plain flat red button; only the red pill gets the gel treatment. Since Dec 18, 2026 the red
+   pill lives on the Contact page, under the socials, and Keep scrolling is alone in the hero. Its line carries on
+   down the whole homepage: see "Homepage rail" below.) */
 .hero .pill-row { align-items: start; }
 .hero .pill-row .btn { min-height: 50px; }
 /* Homepage hero: plain black, headline, the lander video, then the two buttons, sitting a little higher than other heroes */
@@ -423,9 +425,8 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
   box-shadow: inset 0 -6px 12px rgba(0, 0, 0, .45), inset 0 3px 4px rgba(255, 255, 255, .25), inset 0 0 0 3px rgba(var(--pill), .35), 0 8px 20px rgba(0, 0, 0, .45);
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
   transition: transform .3s var(--ease), filter .3s; }
-/* Keep scrolling: a flat pill button like the rest of the site, in LOOK Studios' blue (#192DFE) */
-:root { --pill-blue: 25, 45, 254; --pill-blue-lite: 130, 145, 255; }
-.btn--blue { background: rgb(var(--pill-blue)); border-color: rgb(var(--pill-blue)); color: #fff; }
+/* The neon line's colours: the site's red, with a lighter red for its glow */
+:root { --rail: 255, 0, 0; --rail-lite: 255, 110, 95; }
 .pill__label { position: relative; z-index: 3; }
 /* The liquid: fills the lower half of the capsule (following its round ends), with a bright meniscus line that
    tilts back and forth as it sloshes */
@@ -441,21 +442,21 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 .pill-slot { position: relative; display: grid; }
 /* From the bottom edge of the button, through the rest of the hero and the top of 01, ending just above its 01 / Who we are line */
 .pill-trail { position: absolute; top: 100%; left: 50%; width: 1px; height: calc(var(--hero-pad-b, 80px) + clamp(96px, 13vw, 168px) - 22px); margin-left: -.5px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, .95), rgba(var(--pill-blue-lite), .9) 30%, rgba(var(--pill-blue), .85));
-  box-shadow: 0 0 6px rgba(var(--pill-blue), .95), 0 0 18px rgba(var(--pill-blue), .6), 0 0 44px rgba(var(--pill-blue), .3);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .95), rgba(var(--rail-lite), .9) 30%, rgba(var(--rail), .85));
+  box-shadow: 0 0 6px rgba(var(--rail), .95), 0 0 18px rgba(var(--rail), .6), 0 0 44px rgba(var(--rail), .3);
   clip-path: inset(0 -80px); } /* the pulse stays on the line (never over the button), the glow still spreads sideways */
-.pill-trail::after { content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 120px; border-radius: 1px; mix-blend-mode: screen;
-  background: linear-gradient(to bottom, rgba(var(--pill-blue), 0), rgba(var(--pill-blue), .9) 20%, rgba(255, 255, 255, .98) 48%, rgba(255, 255, 255, .98) 52%, rgba(var(--pill-blue), .9) 80%, rgba(var(--pill-blue), 0));
-  box-shadow: 0 0 24px rgba(var(--pill-blue), .95), 0 0 60px rgba(var(--pill-blue), .55), 0 0 110px rgba(var(--pill-blue), .25);
+.pill-trail::after, .rail-seg::after { content: ""; position: absolute; left: -1px; top: 0; width: 3px; height: 120px; border-radius: 1px; mix-blend-mode: screen;
+  background: linear-gradient(to bottom, rgba(var(--rail), 0), rgba(var(--rail), .9) 20%, rgba(255, 255, 255, .98) 48%, rgba(255, 255, 255, .98) 52%, rgba(var(--rail), .9) 80%, rgba(var(--rail), 0));
+  box-shadow: 0 0 24px rgba(var(--rail), .95), 0 0 60px rgba(var(--rail), .55), 0 0 110px rgba(var(--rail), .25);
   animation: tw-trail 3s cubic-bezier(.45, 0, .35, 1) infinite; }
 /* Pills arrive after the headline types out (site.js adds .pills-wait, then swaps it for .pills-in): each fades in,
    then a hit of light sweeps across it left to right (again every 3s, in step with the neon line's pulse), like a headlight crossing reflective tape. The outline
    catches it as a white-hot line with a halo in the button's own colour (the same look as the neon line below),
    and the letters flare as it passes. Both buttons, the neon line, the menu bar and the clip all arrive at once.
    Without JS, or with reduced motion, the pills are simply there. */
-.hero .pill-row .btn { position: relative; overflow: visible; }
-.hero .pill-row .btn--blue { --glow: var(--pill-blue-lite); }
-.hero .pill-row .pill { --glow: 255, 70, 55; }
+.pill-row .btn { position: relative; overflow: visible; }
+.hero .pill-row .btn--red { --glow: var(--rail-lite); }
+.pill-row .pill { --glow: 255, 70, 55; }
 .pill-row .pill__label { position: relative; }
 /* Outline sweep: the outer span carries the glow, the inner one is the outline ring the light travels along */
 .pill__shine { position: absolute; z-index: 5; inset: -1px; border-radius: inherit; pointer-events: none;
@@ -485,30 +486,27 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 @keyframes tw-sheen-mask { 0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; } 50%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
 @keyframes tw-draw { from { transform: scaleY(0); } }
 /* Hover and press (Oct 11, 2026).
-   Keep scrolling (blue) is a plain button: on hover it swaps colours (white fill, blue letters), and darkens a
-   touch when pressed.
+   Keep scrolling (red since Dec 18, 2026) is a plain button: it darkens on hover like every red button, and a
+   touch more when pressed.
    Take the red pill: on hover it lifts and charges up, a red halo blooms around it, and the letters jolt for a
    split second through a spectrum of Matrix greens (like a terminal signal catching) before settling into a soft
    glow. Press, mouse or tap: it squeezes in, flashes bright, springs back and fires a ring of red light outward
    (site.js adds the ring and .is-pressed). On phones a tap plays the green glitch too. */
-.hero .pill-row .btn--blue { transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
-@media (hover: hover) {
-  .hero .pill-row .btn--blue:hover { background: #fff; border-color: #fff; color: rgb(var(--pill-blue)); }
-}
-.hero .pill-row .btn--blue:active { background: #dfe3ff; border-color: #dfe3ff; color: rgb(var(--pill-blue)); }
-.hero .pill-row .pill { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .35s var(--ease); }
-.hero .pill-row .pill::before { content: ""; position: absolute; z-index: 0; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
+.hero .pill-row .btn--red { transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
+.hero .pill-row .btn--red:active { background: #8a0000; border-color: #8a0000; }
+.pill-row .pill { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .35s var(--ease); }
+.pill-row .pill::before { content: ""; position: absolute; z-index: 0; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
   box-shadow: 0 0 0 1px rgba(var(--glow), .7), 0 0 16px 2px rgba(var(--glow), .55), 0 0 42px 6px rgba(var(--glow), .3);
   transition: opacity .35s var(--ease); }
-.hero .pill-row .pill .pill__label { transition: text-shadow .35s var(--ease); }
+.pill-row .pill .pill__label { transition: text-shadow .35s var(--ease); }
 @media (hover: hover) {
-  .hero .pill-row .pill:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.12) saturate(1.1); }
-  .hero .pill-row .pill:hover::before { opacity: 1; }
-  .hero .pill-row .pill:hover .pill__label { animation: tw-glitch .45s linear both; }
+  .pill-row .pill:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.12) saturate(1.1); }
+  .pill-row .pill:hover::before { opacity: 1; }
+  .pill-row .pill:hover .pill__label { animation: tw-glitch .45s linear both; }
 }
-.hero .pill-row .pill:active, .hero .pill-row .pill.is-pressed { transform: translateY(0) scale(.94); filter: brightness(1.35) saturate(1.2); transition-duration: .08s; }
-.hero .pill-row .pill.is-pressed::before { opacity: 1; }
-.hero .pill-row .pill.is-pressed .pill__label { animation: tw-glitch .45s linear both; }
+.pill-row .pill:active, .pill-row .pill.is-pressed { transform: translateY(0) scale(.94); filter: brightness(1.35) saturate(1.2); transition-duration: .08s; }
+.pill-row .pill.is-pressed::before { opacity: 1; }
+.pill-row .pill.is-pressed .pill__label { animation: tw-glitch .45s linear both; }
 /* The ring of light a press fires: it leaves the button's edge and fades as it spreads */
 .pill__ring { position: absolute; z-index: 6; inset: -1px; border-radius: inherit; pointer-events: none;
   outline: 2px solid rgba(var(--glow), .95); outline-offset: 0;
@@ -525,11 +523,31 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
   100% { transform: none; text-shadow: 0 0 6px rgba(255, 255, 255, .8), 0 0 16px rgba(var(--glow), .95); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero .pill-row .pill, .hero .pill-row .pill:hover, .hero .pill-row .pill:active, .hero .pill-row .pill.is-pressed { transform: none; }
-  .hero .pill-row .pill:hover .pill__label, .hero .pill-row .pill.is-pressed .pill__label { animation: none; text-shadow: 0 0 6px rgba(255, 255, 255, .8), 0 0 16px rgba(var(--glow), .95); }
+  .pill-row .pill, .pill-row .pill:hover, .pill-row .pill:active, .pill-row .pill.is-pressed { transform: none; }
+  .pill-row .pill:hover .pill__label, .pill-row .pill.is-pressed .pill__label { animation: none; text-shadow: 0 0 6px rgba(255, 255, 255, .8), 0 0 16px rgba(var(--glow), .95); }
 }
 /* The pulse travels the whole line, top to bottom */
 @keyframes tw-trail { 0% { top: -60px; opacity: 0; } 10% { opacity: 1; } 88% { opacity: 1; } 100% { top: calc(100% - 60px); opacity: 0; } }
+/* Homepage rail (Dec 18, 2026): Keep scrolling's neon line carries on down the page as a guide. site.js draws one
+   segment in each gap between sections (never over the text, films or tiles), all on the same line as the button,
+   and a last one from the Start a project text down into the Write to us button. Each segment draws itself in as it
+   comes on screen, then a pulse of light runs down it every 3 seconds, a beat after the one above it. */
+.rail { position: absolute; z-index: 2; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.rail-seg { position: absolute; width: 1px; margin-left: -.5px; transform-origin: top; transform: scaleY(0);
+  background: linear-gradient(to bottom, rgba(var(--rail), .85), rgba(var(--rail-lite), .9) 50%, rgba(var(--rail), .85));
+  box-shadow: 0 0 6px rgba(var(--rail), .95), 0 0 18px rgba(var(--rail), .6), 0 0 44px rgba(var(--rail), .3);
+  clip-path: inset(0 -80px); transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+.rail-seg::after { opacity: 0; }
+.rail-seg.is-in { transform: none; }
+.rail-seg.is-in::after { animation: tw-trail 3s cubic-bezier(.45, 0, .35, 1) calc(.9s + var(--beat, 0s)) infinite backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .rail-seg { transform: none; transition: none; }
+  .rail-seg.is-in::after { animation: none; }
+}
+/* Contact page: the red pill under the socials */
+.contact-pill { margin-top: 32px; }
+.contact-pill p { margin: 0; }
+.contact-pill .pill-row { margin-top: 16px; }
 @media (max-width: 760px) {
   .hero--home h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); line-height: .94; max-width: none; }
   .hero .btn-row { display: flex; flex-wrap: wrap; }

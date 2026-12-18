@@ -72,7 +72,7 @@ All three can change this site. Only Ari works on the terminal site (`thrill-wav
 - *Your Voice, Your Power* has aired everywhere: the case study's episode guide and screenings stand. Still claim nothing about viewers or results we haven't sourced.
 - Tribal Nations is not a field; it's who we work with. The ITCA work belongs under Government & Public Affairs and Education & research, and tribal councils under the Nonprofits & public service client type. Built on the preview, waiting for a green light.
 - The blog stays named Intel (Tony, Oct 9). Ari proposed on Oct 14 that it leaves the main site structure until a newsletter exists; open.
-- The homepage's red pill button will eventually lead to a separate site or page holding the blog of edgy, contrarian takes, so the main site stays warm and plain. Until then it points at terminal.thrillwave.com; don't repurpose it.
+- The red pill button lives on the Contact page under the socials (Ari, Dec 18, 2026; it left the homepage hero) and points at terminal.thrillwave.com until the manifesto site replaces it; don't repurpose it. The homepage keeps Keep scrolling alone, in red, and its neon line runs between every homepage section down to Write to us (site.js "Homepage rail").
 
 **Decisions from Chris's Oct 21, 2026 homepage brief (`docs/handoffs/2026-10-21-homepage-copy-brief.md`)**
 

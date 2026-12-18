@@ -230,11 +230,11 @@ if (pillChoices.length && !pillIgnored) {
   addEventListener('pageshow', (e) => { if (e.persisted) sent.clear(); });
 }
 // ---------------------------------------------------------------------------
-// Homepage hero red pill press (site.css "Hover and press"): the button squeezes in while held and fires a ring
+// Red pill press, on the Contact page since Dec 18, 2026 (site.css "Hover and press"): the button squeezes in while held and fires a ring
 // of light outward. The red pill waits a beat before leaving for the terminal site so the ring
 // is seen (the choice beacon above uses keepalive, so it still goes out).
 // ---------------------------------------------------------------------------
-$$('.hero .pill-row .pill').forEach((btn) => {
+$$('.pill-row .pill').forEach((btn) => {
   const release = () => btn.classList.remove('is-pressed');
   btn.addEventListener('pointerdown', (e) => {
     if (e.button > 0) return;
@@ -271,6 +271,71 @@ if (trail && trailEnd) {
   addEventListener('load', fit);
   document.fonts?.ready.then(fit);
   setTimeout(fit, 1300); // again once the hero's rise-in motion has settled
+}
+
+// ---------------------------------------------------------------------------
+// Homepage rail (Dec 18, 2026): the neon line carries on below 01, one segment in each gap between sections,
+// on the same vertical as Keep scrolling, ending in the Write to us button (site.css "Homepage rail").
+// Positions come from offsetTop/offsetLeft, so the sections' rise-in motion doesn't throw them off.
+// ---------------------------------------------------------------------------
+const railFrom = trail && $('.hero .pill-row .btn');
+const railEnd = $('main .cta--ender .btn--red');
+if (railFrom && railEnd && trailEnd) {
+  const pos = (el) => { let x = 0; let y = 0; for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y }; };
+  const pad = (el, side) => parseFloat(getComputedStyle(el)[`padding${side}`]) || 0;
+  const layer = document.createElement('div');
+  layer.className = 'rail';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  const seen = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px' })
+    : null;
+  let segs = [];
+  const draw = () => {
+    const x = pos(railFrom).x + railFrom.offsetWidth / 2 - pos(layer.offsetParent || document.body).x;
+    const top0 = pos(layer.offsetParent || document.body).y;
+    const runs = [];
+    // Gaps between sections: from the bottom of one section's content to just above the next one's first line
+    const secs = [...$$('main > section')];
+    for (let i = secs.indexOf(trailEnd); i > -1 && i < secs.length - 1; i += 1) {
+      const a = secs[i];
+      const b = secs[i + 1];
+      const from = pos(a).y + a.offsetHeight - pad(a, 'Bottom');
+      const to = pos(b).y + pad(b, 'Top') - 22;
+      if (to - from > 24) runs.push([from, to]);
+    }
+    // Last one: from the Start a project text into the top of Write to us
+    const before = railEnd.previousElementSibling;
+    if (before) {
+      const from = pos(before).y + before.offsetHeight + 12;
+      const to = pos(railEnd).y;
+      if (to - from > 8) runs.push([from, to]);
+    }
+    while (segs.length > runs.length) segs.pop().remove();
+    runs.forEach(([from, to], i) => {
+      let seg = segs[i];
+      if (!seg) {
+        seg = document.createElement('span');
+        seg.className = 'rail-seg';
+        seg.style.setProperty('--beat', `${(i % 6) * 0.5}s`);
+        layer.append(seg);
+        segs.push(seg);
+        if (seen) seen.observe(seg); else seg.classList.add('is-in');
+      }
+      seg.style.left = `${Math.round(x)}px`;
+      seg.style.top = `${Math.round(from - top0)}px`;
+      seg.style.height = `${Math.round(to - from)}px`;
+    });
+  };
+  let queued = false;
+  const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+  draw();
+  addEventListener('resize', redraw);
+  addEventListener('load', redraw);
+  document.fonts?.ready.then(redraw);
+  if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(document.querySelector('main'));
 }
 
 // ---------------------------------------------------------------------------
