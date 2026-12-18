@@ -155,7 +155,7 @@ a[href^="tel:"] { white-space: nowrap; }
    edge in the footer's edge colour so it stays distinct over the black sections (Ari, Oct 2, 2026). About keeps a
    clear bar over its red hero until you scroll. On the homepage the bar and line fade in with the hero buttons. */
 .site-header, .site-header.is-scrolled { background: rgba(0, 0, 0, .88); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .16); }
-.page-about .site-header:not(.is-scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.page-about .site-header:not(.is-scrolled), .page-home .site-header:not(.is-scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } /* Home since Dec 18, 2026: the header film runs full screen behind the bar */
 /* White pages (blog articles, 404) get a solid black bar so it doesn't read as grey */
 .page-post .site-header, .page-plain .site-header { background: var(--ink); }
 body:not(.page-post):not(.page-plain) main { margin-top: calc(-1 * var(--header-h)); }
@@ -571,7 +571,7 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
    first view and never crosses 01's kicker or title */
 .hero--home { --hero-pad-b: clamp(40px, 5vw, 72px); min-height: 100vh; min-height: 100svh; align-items: center; z-index: 2; }
 .hero--home.has-side-video { overflow: visible; }
-/* Header film behind the whole hero (Dec 18, 2026 mockup): the hero still doesn't clip, so the neon line can run on
+/* Header film behind the whole hero (Ari, Dec 18, 2026): the hero still doesn't clip, so the neon line can run on
    down to 01; the film and its shade stay inside the hero's box on their own. A little darker than other heroes. */
 .hero--home-film { overflow: visible; }
 .hero--home-film > .hero__shade { background:
