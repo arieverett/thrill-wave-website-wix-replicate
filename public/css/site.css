@@ -571,6 +571,13 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
    first view and never crosses 01's kicker or title */
 .hero--home { --hero-pad-b: clamp(40px, 5vw, 72px); min-height: 100vh; min-height: 100svh; align-items: center; z-index: 2; }
 .hero--home.has-side-video { overflow: visible; }
+/* Header film behind the whole hero (Dec 18, 2026 mockup): the hero still doesn't clip, so the neon line can run on
+   down to 01; the film and its shade stay inside the hero's box on their own. A little darker than other heroes. */
+.hero--home-film { overflow: visible; }
+.hero--home-film > .hero__shade { background:
+  linear-gradient(180deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .7) 86%, var(--ink) 100%),
+  linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 45%, rgba(0, 0, 0, .1) 80%),
+  rgba(0, 0, 0, .12); }
 /* Keep scrolling lands with 01's "01 / Who we are" line near the top of the screen, so the neon line above it
    (in 01's top padding) is scrolled fully out of view. Laptops: just under the header bar. Phones: the menu bar
    sits at the bottom once you scroll, so the kicker can go nearly to the top edge. */
