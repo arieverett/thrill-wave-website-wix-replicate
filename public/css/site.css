@@ -572,8 +572,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 .hero--home { --hero-pad-b: clamp(40px, 5vw, 72px); min-height: 100vh; min-height: 100svh; align-items: center; z-index: 2; }
 .hero--home.has-side-video { overflow: visible; }
 /* Pre-roll over the header film (Dec 18, 2026 mockup): same spot as the old clip, lifted above the film's shade and
-   blended in "screen" mode so its black drops out and only the glow shows on the footage */
-.hero--home-film > .split-media__clip { z-index: 1; mix-blend-mode: screen; }
+   blended so its black drops out and only the glow shows on the footage */
+.hero--home-film > .split-media__clip { z-index: 1; mix-blend-mode: lighten; } /* "lighten" (Dec 18): the logo stays at full strength wherever it's brighter than the film; only its black drops out */
+.hero--home-film .split-media__video::after { content: none; } /* no 10% darkening on the pre-roll over the film */
 /* Header film behind the whole hero (Ari, Dec 18, 2026): the hero still doesn't clip, so the neon line can run on
    down to 01; the film and its shade stay inside the hero's box on their own. A little darker than other heroes. */
 .hero--home-film { overflow: visible; }
