@@ -549,7 +549,7 @@ if (bgVideos.length && !quietVideo) {
     if (!isHeroClip(box)) return;
     heroReady.add(box);
     if (heroGo) playHero(box);
-    else { send(box, { method: 'pause' }); send(box, { method: 'setCurrentTime', value: 0 }); startHero = () => playHero(box); }
+    else { send(box, { method: 'pause' }); send(box, { method: 'setCurrentTime', value: 0 }); const prev = startHero; startHero = () => { prev?.(); playHero(box); }; } // every hero video starts together (header film and pre-roll)
   };
   onVimeoPlaying(bgVideos, (box) => $('iframe', box), show, onReady);
   const start = (boxes) => boxes.forEach((box) => {

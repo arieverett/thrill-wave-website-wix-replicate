@@ -571,6 +571,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
    first view and never crosses 01's kicker or title */
 .hero--home { --hero-pad-b: clamp(40px, 5vw, 72px); min-height: 100vh; min-height: 100svh; align-items: center; z-index: 2; }
 .hero--home.has-side-video { overflow: visible; }
+/* Pre-roll over the header film (Dec 18, 2026 mockup): same spot as the old clip, lifted above the film's shade and
+   blended in "screen" mode so its black drops out and only the glow shows on the footage */
+.hero--home-film > .split-media__clip { z-index: 1; mix-blend-mode: screen; }
 /* Header film behind the whole hero (Ari, Dec 18, 2026): the hero still doesn't clip, so the neon line can run on
    down to 01; the film and its shade stay inside the hero's box on their own. A little darker than other heroes. */
 .hero--home-film { overflow: visible; }
@@ -635,6 +638,9 @@ body:is(.nav-open, .nav-closing) .site-header { -webkit-backdrop-filter: none; b
 .bg-video__frame { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); transform: translate(-50%, -50%); border: 0; pointer-events: none; opacity: 0; transition: opacity .6s linear; }
 .bg-video.is-playing .bg-video__frame { opacity: 1; }
 .bg-video--vertical .bg-video__frame { width: max(100cqw, 56.25cqh); height: max(100cqh, 177.78cqw); }
+/* Square clips (the ALPHA pre-roll cuts) are shown whole, centred in their box, never cropped */
+.bg-video--square .bg-video__frame { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+.bg-video--square .bg-video__poster { object-fit: contain; background: #000; }
 /* Contact banner photo fades into the black "Contact us" section below */
 .banner--fade::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, var(--ink) 100%); }
 .banner .container { z-index: 1; }
